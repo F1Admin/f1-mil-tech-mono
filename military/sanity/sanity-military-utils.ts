@@ -505,8 +505,11 @@ export type Instructor = {
 };
 
 export async function getInstructors(): Promise<Instructor[]> {
-  const instructors: Instructor[] =
-    await createClient(militaryConfig).fetch(getInstructorsQuery);
+  const instructors: Instructor[] = await createClient(militaryConfig).fetch(
+    getInstructorsQuery,
+    {},
+    { next: { tags: ['instructor'] } }
+  );
   return instructors.map((instructor) => {
     return {
       ...instructor,
